@@ -32,6 +32,29 @@ class Servico(Base):
         verbose_name_plural = 'Serviços'
     def __str__(self):
         return self.Servico
+class Feature(Base):
+  ICONES_CHOICES =(
+      ('lni-rocket', 'Foguete'),
+      ('lni-laptop-phone', 'Laptop'),
+      ('lni-cog', 'Engrenagem'),
+      ('lni-leaf', 'Folha'),
+      ('lni-layers', 'Design'),
+      ('lni-mobile', 'Mobile'),
+
+
+  )
+  
+  titulo = models.CharField('Titulo', max_length=100)
+  descricao = models.TextField('Descrição', max_length=100)
+  icone = models.CharField('Icone', max_length=20, choices = ICONES_CHOICES)
+  
+  class Meta:
+        verbose_name = 'Feature'
+        verbose_name_plural = 'Features'
+  def __str__(self):
+        return self.titulo
+  
+
 class Cargo(Base):
     cargo = models.CharField('Cargo', max_length=100)
 
