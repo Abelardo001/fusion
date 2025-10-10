@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -77,13 +78,18 @@ WSGI_APPLICATION = 'fusion.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME':'fusion',
-        'USER': 'postgres',
-        'PASSWORD': '200019ab',
-        'HOST': 'localhost',
+        'NAME': 'postgrlname',
+        'USER': 'postgrlname_user',
+        'PASSWORD': 'UbutBt7BhkqATjSj78cBYkwbus7SOckQ',
+        'HOST': 'dpg-d3kghoe3jp1c73b74u70-a.oregon-postgres.render.com',
         'PORT': '5432',
+        'OPTIONS': {
+            'sslmode': 'require',
+        },
     }
 }
+
+
 
 
 # Password validation
